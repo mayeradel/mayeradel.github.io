@@ -455,6 +455,46 @@ figcaption { padding-top: 14px; }
   color: var(--muted);
 }
 
+/* Certificates */
+
+.certs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 34px);
+  margin-top: clamp(14px, 2vw, 20px);
+  align-items: start;
+}
+
+.cert { margin: 0; }
+
+.cert a {
+  display: flex;
+  justify-content: center;
+}
+
+.cert img {
+  display: block;
+  height: clamp(230px, 24vw, 320px);
+  width: auto;
+  max-width: 100%;
+  transition: opacity 300ms ease;
+}
+
+.cert a:hover img { opacity: 0.85; }
+
+.cert-cap {
+  padding-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .certs { grid-template-columns: 1fr; gap: 26px; }
+  .cert img { height: auto; width: 100%; }
+}
+
 /* Contact */
 
 .section--contact .section-head { margin-bottom: clamp(24px, 3vw, 36px); }
