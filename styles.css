@@ -605,3 +605,24 @@ figcaption { padding-top: 14px; }
   .card-media img,
   .video-play img { transition: none; }
 }
+
+/* Film poster card: the poster shows whole beside the copy, never cropped */
+
+.card--feature .card-media--poster {
+  aspect-ratio: 2 / 3;
+  background: #0a0a0b;
+}
+
+.card--feature .card-media--poster img {
+  object-fit: contain;
+}
+
+.card:hover .card-media--poster img { transform: none; }
+
+@media (min-width: 861px) {
+  .card--feature { grid-template-columns: auto minmax(0, 1fr); }
+  .card--feature .card-media--poster {
+    height: min(620px, 68vh);
+    width: auto;
+  }
+}
